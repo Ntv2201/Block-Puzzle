@@ -38,11 +38,13 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     private void OnEnable()
     {
         GameEvents.MoveShapeToStartPosition += MoveShapeToStartPosition;
+        GameEvents.SetShapeInActive += SetShapeInActive;
     }
 
     private void OnDisable()
     {
         GameEvents.MoveShapeToStartPosition -= MoveShapeToStartPosition;
+        GameEvents.SetShapeInActive -= SetShapeInActive;
     }
 
     public bool IsOnStartPosition()
@@ -72,6 +74,17 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
             }
         }
         _shapeActive = false;
+    }
+
+    private void SetShapeInActive()
+    {
+        if(IsOnStartPosition() == false && IsAnyOfShapeSquareActive())
+        {
+            foreach(var square in _currentShape)
+            {
+                square.gameObject.SetActive(false);
+            }
+        }
     }
 
     public void ActivateShape()

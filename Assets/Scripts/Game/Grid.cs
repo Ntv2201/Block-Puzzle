@@ -131,17 +131,30 @@ public class Grid : MonoBehaviour
             {
                 _gridSquares[squareIndex].GetComponent<GridSquare>().PlaceShapeOnBoard();
             }
-            currentSelectedShape.DeActivateShape();
+
+            var shapeLeft = 0;
+
+            foreach(var shape in shapeStorage.shapeList)
+            {
+                if(shape.IsOnStartPosition() && shape.IsAnyOfShapeSquareActive())
+                {
+                    shapeLeft++;
+                }
+            }
+            if(shapeLeft == 0)
+            {
+                GameEvents.RequestNewShapes();
+            }
+            else
+            {
+                GameEvents.SetShapeInActive();
+            }
         }
         else
         {
             GameEvents.MoveShapeToStartPosition();
         }
-
-
     }
-
-
 
 
 
