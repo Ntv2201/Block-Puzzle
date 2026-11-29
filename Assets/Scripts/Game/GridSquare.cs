@@ -26,6 +26,13 @@ public class GridSquare : MonoBehaviour
         return hoverImage.gameObject.activeSelf;    
     }
 
+    public void PlaceShapeOnBoard()
+    {
+        ActiveSquare();
+    }
+
+
+
     public void ActiveSquare()
     {
         hoverImage.gameObject.SetActive(false);
@@ -42,17 +49,41 @@ public class GridSquare : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        hoverImage.gameObject.SetActive(true);
+        if (!SquareOccupied)
+        {
+            Selected = true;
+            hoverImage.gameObject.SetActive(true);
+        }
+        else if(collision.GetComponent<ShapeSquare>() != null)
+        {
+            collision.GetComponent<ShapeSquare>().SetOccupied();
+        }
     }
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        hoverImage.gameObject.SetActive(true);
+        Selected = true;
+        if (!SquareOccupied)
+        {
+            hoverImage.gameObject.SetActive(true);
+        }
+        else if(collision.GetComponent<ShapeSquare>() != null)
+        {
+            collision.GetComponent<ShapeSquare>().SetOccupied();
+        }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        hoverImage.gameObject.SetActive(false);
+        if(SquareOccupied == false)
+        {
+            Selected = false; 
+            hoverImage.gameObject.SetActive(false);
+        }
+        else if(collision.GetComponent<ShapeSquare>() != null)
+        {
+            collision.GetComponent<ShapeSquare>().UnsetOccupied();
+        }
     }
 
 }

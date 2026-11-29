@@ -296,6 +296,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65bcbd9d306a8a44db3aaa98fd2e06d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grid
+  shapeStorage: {fileID: 1893313996}
   columns: 9
   rows: 9
   squaresGap: 3
