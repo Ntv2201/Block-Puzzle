@@ -31,8 +31,6 @@ public class GridSquare : MonoBehaviour
         ActiveSquare();
     }
 
-
-
     public void ActiveSquare()
     {
         hoverImage.gameObject.SetActive(false);

@@ -82,7 +82,7 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
         {
             foreach(var square in _currentShape)
             {
-                square.gameObject.SetActive(false);
+                square.gameObject.SetActive(false); 
             }
         }
     }
