@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,6 +28,17 @@ public class GridSquare : MonoBehaviour
     public void PlaceShapeOnBoard()
     {
         ActiveSquare();
+    }
+
+    public void DeActivate()
+    {
+        activeImage.gameObject.SetActive(false);
+    }
+
+    public void ClearOccupied()
+    {
+        Selected = false;
+        SquareOccupied = false;
     }
 
     public void ActiveSquare()

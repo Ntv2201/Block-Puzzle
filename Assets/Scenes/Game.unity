@@ -390,6 +390,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1085787794}
   - component: {fileID: 1085787795}
+  - component: {fileID: 1085787796}
   m_Layer: 5
   m_Name: Grid
   m_TagString: Untagged
@@ -436,6 +437,19 @@ MonoBehaviour:
   startPosition: {x: -425, y: 440}
   squareScale: 0.9
   everySquareOffset: 0.5
+--- !u!114 &1085787796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1085787793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3a5c81b891d054db1f692aa6f12bc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LineIndicator
+  columnIndexes: 000000000100000002000000030000000400000005000000060000000700000008000000
 --- !u!224 &1094164479 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1874408266413878603, guid: 288a3e3b6682acf4ab8a48c82b4c920d, type: 3}

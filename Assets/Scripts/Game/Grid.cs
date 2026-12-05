@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem.XR.Haptics;
 
 public class Grid : MonoBehaviour
 {
@@ -102,7 +101,7 @@ public class Grid : MonoBehaviour
             (
                 startPosition.x + pos_x_offset, startPosition.y - pos_y_offset
             );
-            
+
             column_number++;
         }
     }
@@ -120,6 +119,7 @@ public class Grid : MonoBehaviour
                 // gridSquare.ActiveSquare
             }   
         }
+        
         var currentSelectedShape = shapeStorage.GetCurrentSelectedShape();
         if(currentSelectedShape == null) return; // there's no selected shape
 
@@ -139,6 +139,7 @@ public class Grid : MonoBehaviour
                     shapeLeft++;
                 }
             }
+
             if(shapeLeft == 0)
             {
                 GameEvents.RequestNewShapes();
@@ -146,12 +147,98 @@ public class Grid : MonoBehaviour
             else
             {
                 GameEvents.SetShapeInActive();
-            }
+            }   
+            
+            CheckIfAnyLineIsCompleted();
         }
         else
         {
             GameEvents.MoveShapeToStartPosition();
         }
+    }
+
+    private void CheckIfAnyLineIsCompleted()
+    {
+        List<int[]> lines = new List<int[]>();
+
+        // columns
+        foreach(var column in _lineIndicator.columnIndexes)
+        {
+            lines.Add(_lineIndicator.GetVerticalLine(column));
+        }
+
+        // rows
+        for(var row = 0; row < 9; row++)
+        {
+            List<int> data = new List<int>(9);
+
+            for(var index = 0; index < 9; index++)
+            {
+                data.Add(_lineIndicator.line_data[row, index]);
+            }
+            lines.Add(data.ToArray());
+        }
+
+        var completedLines = CheckIfSquaresAreCompleted(lines);
+
+        if(completedLines > 2)
+        {
+            // TODO: Play Bonus Animation
+
+        }
+
+        // TODO: Add Scores
+    }
+
+    private int CheckIfSquaresAreCompleted(List<int[]> data)
+    {
+        List<int[]> completedLines = new List<int[]>();
+
+        var linesCompleted = 0;
+
+        foreach(var line in data)
+        {
+            var lineCompleted = true;
+
+            foreach(var squareIndex in line)
+            {
+                var comp = _gridSquares[squareIndex].GetComponent<GridSquare>();
+
+                if(comp.SquareOccupied == false)
+                {
+                    lineCompleted = false;
+                }
+            }
+
+            if (lineCompleted)
+            {
+                completedLines.Add(line);
+            }
+        }
+
+        foreach(var line in completedLines)
+        {
+            var completed = false;
+
+            foreach(var squareIndex in line)
+            {
+                var comp = _gridSquares[squareIndex].GetComponent<GridSquare>();
+                comp.DeActivate();
+                completed = true;
+            }
+            
+            foreach(var squareIndex in line)
+            {
+                var comp = _gridSquares[squareIndex].GetComponent<GridSquare>();
+                comp.ClearOccupied();
+            }
+
+            if (completed)
+            {
+                linesCompleted++;
+            }
+        }
+        return linesCompleted;
     }
 
 
