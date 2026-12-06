@@ -187,7 +187,7 @@ public class Grid : MonoBehaviour
             {
                 data.Add(_lineIndicator.square_data[square, index]);
             }
-            lines.Add(data.ToArray());
+            lines.Add(data.ToArray());  
         }
 
         var completedLines = CheckIfSquaresAreCompleted(lines);
@@ -198,7 +198,8 @@ public class Grid : MonoBehaviour
 
         }
 
-        // TODO: Add Scores
+        var totalScore = 10 * completedLines;
+        GameEvents.AddScores(totalScore);
     }
 
     private int CheckIfSquaresAreCompleted(List<int[]> data)

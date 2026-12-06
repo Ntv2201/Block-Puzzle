@@ -1,0 +1,41 @@
+using UnityEditor.Experimental.GraphView;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class Scores : MonoBehaviour
+{
+    public Text scoreText;
+
+    private int currentScore;
+
+    private void Start()
+    {
+        currentScore = 0;
+    }
+
+    private void OnEnable()
+    {
+        GameEvents.AddScores += AddScores;
+        UpdateScoreText();
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.AddScores -= AddScores;
+    }
+
+    private void AddScores(int scores)
+    {
+        currentScore += scores;
+
+        UpdateScoreText();
+    }
+
+    private void UpdateScoreText()
+    {
+        scoreText.text = currentScore.ToString();
+    }
+
+
+
+}
