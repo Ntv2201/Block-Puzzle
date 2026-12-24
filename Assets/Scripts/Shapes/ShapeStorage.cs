@@ -1,10 +1,9 @@
 using System.Collections.Generic;
-using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 
 public class ShapeStorage : MonoBehaviour
 {
-    public List<ShapeData> shapeData;
+    public List<ShapeData> shapeData;   
     public List<Shape> shapeList;
 
     private void Start()

@@ -1,9 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Data.Common;
-using TMPro;
-using Unity.VisualScripting;
-using UnityEditor.Tilemaps;
 using UnityEngine;
 
 public class Grid : MonoBehaviour
@@ -278,8 +273,8 @@ public class Grid : MonoBehaviour
         if(validShapes == 0)
         {
             //TODO: Game Over
-            // GameEvents.GameOver(false);
-            Debug.Log("Game Over");
+            GameEvents.GameOver(false);
+            // Debug.Log("Game Over");
         }
     }
 
