@@ -1,31 +1,59 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+
+[System.Serializable]
+public class BestScoreData
+{
+    public int score = 0;
+}
 
 public class Scores : MonoBehaviour
 {
     public Text scoreText;
-
+    private bool newBestScore = false;
+    private BestScoreData bestScoreData = new BestScoreData();
     private int currentScore;
 
-    private void Start()
+    private string bestScoreKey = "BestScoreData";
+
+    private void Awake()
     {
-        currentScore = 0;
+        if (BinaryDataStream.Exist(bestScoreKey))
+        {
+            StartCoroutine(ReadDataFileRoutine());
+        }
     }
 
     private void OnEnable()
     {
         GameEvents.AddScores += AddScores;
-        UpdateScoreText();
+        GameEvents.GameOver += SaveBestScores;
     }
 
     private void OnDisable()
     {
         GameEvents.AddScores -= AddScores;
+        GameEvents.GameOver -= SaveBestScores;
+    }
+
+    private void Start()
+    {
+        currentScore = 0;
+        newBestScore = false;
+        UpdateScoreText();
     }
 
     private void AddScores(int scores)
     {
         currentScore += scores;
+        if(currentScore > bestScoreData.score)
+        {
+            newBestScore = true;
+            bestScoreData.score = currentScore;
+        }
+
+        GameEvents.UpdateBestScoreBar(currentScore, bestScoreData.score);
 
         UpdateScoreText();
     }
@@ -35,6 +63,19 @@ public class Scores : MonoBehaviour
         scoreText.text = currentScore.ToString();
     }
 
+    private void SaveBestScores(bool newBestScores)
+    {
+        BinaryDataStream.Save<BestScoreData>(bestScoreData, bestScoreKey);
+    }
+
+    private IEnumerator ReadDataFileRoutine()
+    {
+        bestScoreData = BinaryDataStream.Read<BestScoreData>(bestScoreKey);
+        
+        yield return new WaitForEndOfFrame();
+
+        GameEvents.UpdateBestScoreBar(currentScore, bestScoreData.score); 
+    }
 
 
 }

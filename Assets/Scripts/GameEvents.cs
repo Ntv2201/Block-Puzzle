@@ -15,7 +15,7 @@ public class GameEvents : MonoBehaviour
 
     public static Action SetShapeInActive;
 
-
+    public static Action<int, int> UpdateBestScoreBar;
 
     
 }
