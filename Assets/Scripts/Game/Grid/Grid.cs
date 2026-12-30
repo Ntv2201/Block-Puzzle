@@ -203,9 +203,10 @@ public class Grid : MonoBehaviour
 
         var completedLines = CheckIfSquaresAreCompleted(lines);
 
-        if(completedLines > 2)
+        if(completedLines >= 2)
         {
             // TODO: Play Bonus Animation
+            GameEvents.ShowCongratsWritings();
 
         }
 
