@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class GridSquare : MonoBehaviour
@@ -8,6 +10,12 @@ public class GridSquare : MonoBehaviour
     public Image activeImage;
     public Image normalImage;
     public List<Sprite> normalImages;
+
+    private Config.SquareColor currentSquareColor = Config.SquareColor.NotSet;
+    private Config.SquareColor GetSquareColor()
+    {
+        return currentSquareColor;
+    }
 
     public bool Selected{ get; set; }
     public int SquareIndex { get; set; }
@@ -25,18 +33,21 @@ public class GridSquare : MonoBehaviour
         return hoverImage.gameObject.activeSelf;    
     }
 
-    public void PlaceShapeOnBoard()
+    public void PlaceShapeOnBoard(Config.SquareColor color)
     {
+        currentSquareColor = color;
         ActiveSquare();
     }
 
     public void DeActivate()
     {
+        currentSquareColor = Config.SquareColor.NotSet;
         activeImage.gameObject.SetActive(false);
     }
 
     public void ClearOccupied()
     {
+        currentSquareColor = Config.SquareColor.NotSet;
         Selected = false;
         SquareOccupied = false;
     }

@@ -472,7 +472,7 @@ GameObject:
   - component: {fileID: 261717154}
   - component: {fileID: 261717156}
   m_Layer: 5
-  m_Name: Text (Legacy)
+  m_Name: Best Score Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -977,6 +977,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8c49c313d7b9ff4c9be83c0eabfa345, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scores
+  squareTextureData: {fileID: 11400000, guid: 8e203d49fc7c33042b93d3c43ddffe25, type: 2}
   scoreText: {fileID: 378818849}
 --- !u!1 &849242643
 GameObject:
@@ -1107,7 +1108,7 @@ GameObject:
   - component: {fileID: 948396886}
   - component: {fileID: 948396885}
   m_Layer: 5
-  m_Name: Text (Legacy)
+  m_Name: 'Best Score '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1324,6 +1325,7 @@ MonoBehaviour:
   startPosition: {x: -425, y: 440}
   squareScale: 0.9
   everySquareOffset: 0.5
+  squareTextureData: {fileID: 11400000, guid: 8e203d49fc7c33042b93d3c43ddffe25, type: 2}
 --- !u!114 &1085787796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1593,7 +1595,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 400, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1211139755
 MonoBehaviour:
@@ -2168,6 +2170,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1853222609}
+  - component: {fileID: 1853222610}
   m_Layer: 5
   m_Name: BestScoreBar
   m_TagString: Untagged
@@ -2198,6 +2201,20 @@ RectTransform:
   m_AnchoredPosition: {x: 350, y: 600}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1853222610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853222608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b65dac81bb33b4f409fe92bdff662094, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BestScoreBar
+  fillInImage: {fileID: 204015053}
+  bestScoreText: {fileID: 948396885}
 --- !u!1 &1893313994
 GameObject:
   m_ObjectHideFlags: 0

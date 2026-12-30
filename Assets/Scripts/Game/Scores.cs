@@ -10,6 +10,7 @@ public class BestScoreData
 
 public class Scores : MonoBehaviour
 {
+    public SquareTextureData squareTextureData;
     public Text scoreText;
     private bool newBestScore = false;
     private BestScoreData bestScoreData = new BestScoreData();
@@ -41,6 +42,7 @@ public class Scores : MonoBehaviour
     {
         currentScore = 0;
         newBestScore = false;
+        squareTextureData.SetStartColor();
         UpdateScoreText();
     }
 
@@ -53,9 +55,20 @@ public class Scores : MonoBehaviour
             bestScoreData.score = currentScore;
         }
 
+        UpdateSquareColor();
+        
         GameEvents.UpdateBestScoreBar(currentScore, bestScoreData.score);
 
         UpdateScoreText();
+    }
+
+    private void UpdateSquareColor()
+    {
+        if(GameEvents.UpdateSquareColor != null && currentScore >= squareTextureData.thresholdValue)
+        {
+            squareTextureData.UpdateColor(currentScore);
+            GameEvents.UpdateSquareColor(squareTextureData.currentColor);
+        }
     }
 
     private void UpdateScoreText()

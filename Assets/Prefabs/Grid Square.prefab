@@ -142,6 +142,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3213748816867382915}
   - component: {fileID: 1917176613878001353}
+  - component: {fileID: 1312369688081270035}
   - component: {fileID: 7036703854976906278}
   m_Layer: 5
   m_Name: Active Image
@@ -177,6 +178,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2216559231651293761}
   m_CullTransparentMesh: 1
+--- !u!114 &1312369688081270035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2216559231651293761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca643f10eb829734e854032a689b53a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveSquareImageSelector
+  squareTextureData: {fileID: 11400000, guid: 8e203d49fc7c33042b93d3c43ddffe25, type: 2}
+  updateImageOnReachedThreshold: 0
 --- !u!114 &7036703854976906278
 MonoBehaviour:
   m_ObjectHideFlags: 0
