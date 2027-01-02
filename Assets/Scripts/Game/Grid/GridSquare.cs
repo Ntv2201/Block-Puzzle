@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class GridSquare : MonoBehaviour
@@ -12,7 +10,7 @@ public class GridSquare : MonoBehaviour
     public List<Sprite> normalImages;
 
     private Config.SquareColor currentSquareColor = Config.SquareColor.NotSet;
-    private Config.SquareColor GetSquareColor()
+    public Config.SquareColor GetCurrentSquareColor()
     {
         return currentSquareColor;
     }

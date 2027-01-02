@@ -15,7 +15,7 @@ public class SquareTextureData : ScriptableObject
     
     // how many score to change the square color
     public int thresholdValue = 10;
-    private const int StartThresholdValue = 100;
+    private const int StartThresholdValue = 20;
     public List<TextureData> activeSquareTextures;
 
     public Config.SquareColor currentColor;

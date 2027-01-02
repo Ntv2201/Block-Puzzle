@@ -38,11 +38,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7085617427280092596, guid: 00ce9f03ba2d5b24f8277a31b9c8906c, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 3855.9998
+      value: 4410.9995
       objectReference: {fileID: 0}
     - target: {fileID: 7085617427280092596, guid: 00ce9f03ba2d5b24f8277a31b9c8906c, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 636.39056
+      value: 674.142
       objectReference: {fileID: 0}
     - target: {fileID: 7085617427280092596, guid: 00ce9f03ba2d5b24f8277a31b9c8906c, type: 3}
       propertyPath: m_LocalPosition.x

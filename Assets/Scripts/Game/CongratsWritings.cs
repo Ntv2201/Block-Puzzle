@@ -6,12 +6,12 @@ public class CongratsWriting : MonoBehaviour
     public List<GameObject> writings;
     private void Start()
     {
-        GameEvents.ShowCongratsWritings += ShowCongratsWritings;
+        
     }
 
     private void OnEnable()
     {
-        
+        GameEvents.ShowCongratsWritings += ShowCongratsWritings;
     }
 
     private void OnDisable()
